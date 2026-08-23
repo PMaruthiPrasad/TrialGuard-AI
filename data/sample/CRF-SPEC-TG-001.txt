@@ -1,0 +1,132 @@
+SYNTHETIC DEMO DATA - NOT FOR CLINICAL USE
+
+Fictional document. No real study, site, investigator or participant data.
+
+====================================================================
+CASE REPORT FORM AND EDC CONFIGURATION SPECIFICATION
+Protocol TG-001  |  Specification Version 1.4  |  Effective 2025-11-20
+====================================================================
+
+1. PURPOSE
+
+This specification defines the electronic case report forms, the edit checks and the
+Interactive Response Technology configuration for synthetic study TG-001. It is the
+controlled source for building the study database.
+
+2. DEMOGRAPHICS FORM (DM)
+
+Field DM_DOB
+  Label            Date of birth
+  Type             Date (partial date allowed: year and month)
+  Required         Yes
+  Collected at     Screening only
+
+Field DM_AGE
+  Label            Age at informed consent
+  Type             Derived integer
+  Derivation       Floor of years between DM_DOB and DS_CONSENT_DATE
+  Required         Derived, not entered
+  Collected at     Screening only
+
+Field DM_SEX
+  Label            Sex at birth
+  Type             Coded list
+  Required         Yes
+
+Field DM_AGE_STRATUM
+  Label            Age stratum
+  Type             Derived coded value
+  Derivation       A when DM_AGE is 18 to 49 inclusive
+                   B when DM_AGE is 50 to 65 inclusive
+  Note             The derivation boundaries are taken from Protocol Section 4.1 and
+                   SAP Section 3.1. Changing the eligible age range invalidates this
+                   derivation and requires a specification revision, a rebuild of the
+                   derived variable, and re-validation.
+
+3. ELIGIBILITY FORM (IE)
+
+Field IE_INC01
+  Label            Inclusion 1: Age 18 to 65 years inclusive at consent
+  Type             Yes/No
+  Required         Yes
+
+Field IE_INC02 through IE_INC07
+  Label            Remaining inclusion criteria, one Yes/No field per criterion
+
+Field IE_EXC01 through IE_EXC08
+  Label            Exclusion criteria, one Yes/No field per criterion
+
+Field IE_ELIGIBLE
+  Label            Participant eligible
+  Type             Derived Yes/No
+  Derivation       Yes when all IE_INC fields are Yes and all IE_EXC fields are No
+
+4. EDIT CHECKS
+
+EC-001  Severity: Blocking
+  Trigger   DM_AGE is less than 18 or greater than 65
+  Message   "Derived age is outside the protocol-specified eligible range of 18 to 65
+             years. Verify date of birth and consent date."
+  Action    Prevents form submission until resolved or overridden by the data manager
+  Source    Protocol Section 4.1
+  Note      The numeric boundaries in this check are hard-coded in the EDC build.
+            A change to the eligible age range requires this check to be edited,
+            re-tested in the validation environment, and re-released to production.
+
+EC-002  Severity: Blocking
+  Trigger   IE_INC01 is No and IE_ELIGIBLE is Yes
+  Message   "Inclusion criterion 1 not met but participant marked eligible."
+
+EC-014  Severity: Warning
+  Trigger   DM_AGE is 60 or greater and the Week 18 renal function panel is absent
+  Message   "Additional renal function panel is required at Week 18 for participants
+             aged 60 years or older at baseline."
+  Source    Protocol Section 5.2
+  Note      This check depends on the age distribution of enrolled participants. A
+            wider upper age limit increases the number of participants triggering it
+            and increases expected query volume at Week 18.
+
+EC-020  Severity: Blocking
+  Trigger   DM_AGE_STRATUM is null when randomisation is attempted
+  Message   "Age stratum could not be derived; randomisation cannot proceed."
+  Note      Fires whenever DM_AGE falls outside both stratum definitions. A widened
+            eligible range without a corresponding stratum update makes this check
+            fire for every participant above the old upper boundary.
+
+5. INTERACTIVE RESPONSE TECHNOLOGY CONFIGURATION
+
+Parameter IRT_AGE_MIN            Value 18
+Parameter IRT_AGE_MAX            Value 65
+Parameter IRT_STRATA             Value A(18-49), B(50-65)
+Parameter IRT_BLOCK_SIZE         Value 4
+Parameter IRT_ALLOCATION_RATIO   Value 1:1
+
+The IRT rejects a randomisation attempt when the derived age falls outside
+IRT_AGE_MIN to IRT_AGE_MAX. These parameters are set during IRT user acceptance
+testing and are change-controlled. Amending them requires a configuration change
+request, regression testing of the randomisation module, and re-execution of the
+UAT scripts covering boundary ages.
+
+6. VALIDATION AND RELEASE
+
+Every edit check has a corresponding test script in the validation pack. Boundary
+test cases for EC-001 currently cover ages 17, 18, 65 and 66. Changing the eligible
+age range requires these boundary cases to be rewritten and the validation pack to
+be re-executed and re-approved before the change is released to production.
+
+7. DOCUMENTS AFFECTED BY AN ELIGIBILITY CHANGE
+
+  - Protocol (Section 4.1, Section 3, Section 5.2, Section 8)
+  - Statistical Analysis Plan (Section 3.1, Section 5, Section 7)
+  - This CRF and EDC configuration specification
+  - Informed Consent Form template
+  - Eligibility Confirmation worksheet
+  - IRT configuration and UAT scripts
+  - Site training materials and the study reference manual
+  - Data Management Plan, query handling section
+
+8. SPECIFICATION REVISION HISTORY
+
+  1.0  2024-07-15  Original synthetic version
+  1.2  2025-03-10  Added EC-014 conditional renal panel check
+  1.4  2025-11-20  Added DM_AGE_STRATUM derivation and EC-020

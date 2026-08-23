@@ -1,0 +1,16 @@
+# Railway deployment configuration.
+#
+# Nothing here is applied automatically - deployment is a manual, explicit step.
+# See the "Railway Deployment" section of README.md for the exact procedure.
+
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# $PORT is injected by Railway; it is never hard-coded.
+startCommand = "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3

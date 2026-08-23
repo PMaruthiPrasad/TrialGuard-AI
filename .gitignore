@@ -1,0 +1,34 @@
+# Secrets - never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*-service-account*.json
+application_default_credentials.json
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local data
+*.db
+*.sqlite3
+uploads/*
+!uploads/.gitkeep
+backend/app/static/
+.analysis_id
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
