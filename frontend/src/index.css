@@ -1,28 +1,30 @@
 @import 'tailwindcss';
 
-/* Dark developer-platform palette. Defined as tokens so the whole surface shifts
-   together rather than through scattered per-component colours. */
+/* Deep teal dark palette. Defined as tokens so the whole surface shifts
+   together rather than through scattered per-component colours.
+   verdict-500/400 are shifted to mint here: the default green sat too
+   close to the teal ground for PASS badges to read. */
 @theme {
-  --color-ink-950: #07090f;
-  --color-ink-900: #0b0e16;
-  --color-ink-850: #10141f;
-  --color-ink-800: #151a27;
-  --color-ink-700: #1e2536;
-  --color-ink-600: #2a3348;
-  --color-ink-500: #3b465f;
+  --color-ink-950: #0a1f1e;
+  --color-ink-900: #0f2927;
+  --color-ink-850: #143230;
+  --color-ink-800: #193b39;
+  --color-ink-700: #21504c;
+  --color-ink-600: #2d6660;
+  --color-ink-500: #3d827a;
 
-  --color-mist-500: #6b7691;
-  --color-mist-400: #8e99b4;
-  --color-mist-300: #b3bcd2;
-  --color-mist-200: #d5dbe8;
-  --color-mist-100: #eef1f7;
+  --color-mist-500: #7ba09b;
+  --color-mist-400: #96b8b3;
+  --color-mist-300: #b8d0cc;
+  --color-mist-200: #d9e7e4;
+  --color-mist-100: #f0f8f6;
 
   --color-signal-500: #4f8cff;
   --color-signal-400: #6ea1ff;
   --color-signal-600: #3a6fd8;
 
-  --color-verdict-500: #22c58a;
-  --color-verdict-400: #45d6a2;
+  --color-verdict-500: #46f0b4;
+  --color-verdict-400: #74f6cb;
   --color-caution-500: #f0b429;
   --color-alarm-500: #f2555a;
   --color-alarm-400: #ff7a7e;
